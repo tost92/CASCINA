@@ -1,0 +1,81 @@
+<section class="open-order-page py-4">
+  <div class="container-fluid open-order-container">
+    <header class="page-hero mb-4">
+      <div>
+        <p class="eyebrow mb-2">Ordini aperti</p>
+        <h2 class="title mb-2">Lista Ordini</h2>
+        <p class="subtitle mb-0">
+          Visualizzazione dettagliata degli ordini con layout leggibile e scorrevole.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn btn-outline-primary btn-lg back-button" (click)="onBack()">
+          Indietro
+        </button>
+
+        <div class="hero-chip">
+          <span class="chip-label">Totale</span>
+          <span class="chip-value">{{ ordini.length }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="table-wrap">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 open-order-table">
+          <thead>
+            <tr>
+              <th>Societa</th>
+              <th>Num. Riga</th>
+              <th>Data Ordine</th>
+              <th>Descrizione Articolo 1</th>
+              <th>Quantità</th>
+              <th>Descrizione Art 1</th>
+              <th>Descrizione Art 2</th>
+              <th>Codice</th>
+              <th>Cod. Fornitore</th>
+              <th>Descrizione Fornitore</th>
+              <th>Gruppo Merce Acquisti</th>
+              <th>Impianto</th>
+              <th>Importo Totale</th>
+              <th>Importo Unitario</th>
+              <th>Numero Doc</th>
+              <th>Sotto Gruppo Acquisti</th>
+              <th>UM Art</th>
+              <th>Tipo Doc</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ordine of ordini">
+              <td><span class="cell-pill">{{ ordine.societa || '-' }}</span></td>
+              <td>{{ ordine.num_riga || '-' }}</td>
+              <td>{{ ordine.data_ordine || '-' }}</td>
+              <td class="text-strong">{{ ordine.articolo_descr1 || '-' }}</td>
+              <td>{{ ordine.articolo_qta || '-' }}</td>
+              <td>{{ ordine.classe_art_descr1 || '-' }}</td>
+              <td>{{ ordine.classe_art_descr2 || '-' }}</td>
+              <td>{{ ordine.codice || '-' }}</td>
+              <td>{{ ordine.codice_forn || '-' }}</td>
+              <td><span class="supplier-badge">{{ ordine.fornitore || '-' }}</span></td>
+              <td>{{ ordine.gruppo_merc_acquisti || '-' }}</td>
+              <td>{{ ordine.impianto || '-' }}</td>
+              <td>{{ ordine.importo_totale || '-' }}</td>
+              <td>{{ ordine.importo_unitario || '-' }}</td>
+              <td>{{ ordine.numero_doc || '-' }}</td>
+              <td>{{ ordine.sottogruppo_merc_acquisti || '-' }}</td>
+              <td>{{ ordine.um_art || '-' }}</td>
+              <td><span class="doc-type">{{ ordine.tipo_doc || '-' }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <ng-template #noData>
+      <div class="empty-state">
+        <p class="text-muted mb-0">Nessun ordine disponibile per il filtro selezionato.</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

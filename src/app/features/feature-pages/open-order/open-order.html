@@ -1,0 +1,79 @@
+<section class="open-order-page py-4">
+  <div class="container-fluid open-order-container">
+    <header class="page-hero mb-4">
+      <div>
+        <p class="eyebrow mb-2">Ordini aperti</p>
+        <h2 class="title mb-2">Open Order</h2>
+        <p class="subtitle mb-0">
+          Seleziona un fornitore per filtrare la tabella e aprire il dettaglio.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn btn-outline-primary btn-lg back-button" (click)="onBack()">
+          Indietro
+        </button>
+
+        <div class="hero-chip">
+          <span class="chip-label">Totale</span>
+          <span class="chip-value">{{ ordiniFiltrati.length }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar mb-3">
+      <label class="form-label mb-2" for="fornitoreSelect">Fornitore</label>
+      <select
+        id="fornitoreSelect"
+        class="form-select form-select-lg"
+        [ngModel]="selectedFornitoreCodice"
+        (ngModelChange)="onFornitoreChange($event)">
+        <option value="">Tutti i fornitori</option>
+        <option *ngFor="let fornitore of fornitoriOptions" [value]="fornitore.codice">
+          {{ fornitore.codice }} - {{ fornitore.descrizione }}
+        </option>
+      </select>
+    </div>
+
+    <div class="table-wrap" *ngIf="ordiniFiltrati.length > 0; else noData">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 open-order-table">
+          <thead>
+            <tr>
+              <th>Societa</th>
+              <th>Cod. Fornitore</th>
+              <th>Descrizione Fornitore</th>
+              <th>Data Ordine</th>
+              <th>Tipo Doc</th>
+              <th>Numero Doc</th>
+              <th>Importo</th>
+              <th>Azioni</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ordine of ordiniFiltrati">
+              <td><span class="cell-pill">{{ ordine.societa || '-' }}</span></td>
+              <td>{{ ordine.cod_for || '-' }}</td>
+              <td><span class="supplier-badge">{{ ordine.desc_for || '-' }}</span></td>
+              <td>{{ ordine.data_ordine ? (ordine.data_ordine | date:'dd/MM/yyyy') : '-' }}</td>
+              <td><span class="doc-type">{{ ordine.tipo_doc || '-' }}</span></td>
+              <td>{{ ordine.numero_doc || '-' }}</td>
+              <td class="text-strong">{{ ordine.importo ? (ordine.importo + ' €') : '-' }}</td>
+              <td>
+                <button class="btn btn-sm btn-primary select-button" (click)="seleziona(ordine)">
+                  Seleziona
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <ng-template #noData>
+      <div class="empty-state">
+        <p class="text-muted mb-0">Nessun ordine disponibile per il filtro selezionato.</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

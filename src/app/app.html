@@ -1,0 +1,12 @@
+
+<router-outlet />
+<app-snack-bar />
+
+@if (isLoading()) {
+	<div class="app-loader-overlay">
+		<div class="app-loader-content" aria-live="polite" aria-label="Caricamento in corso">
+			<div class="spinner-border text-light" aria-hidden="true"></div>
+			<span>Caricamento in corso...</span>
+		</div>
+	</div>
+}

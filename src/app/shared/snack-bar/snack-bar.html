@@ -1,0 +1,33 @@
+<div class="toast-container position-fixed top-50 start-50 translate-middle">
+  @for (toast of toasts(); track toast.id) {
+    <div
+      class="toast-card mb-3"
+      [class.toast-success]="toast.type === 'success'"
+      [class.toast-info]="toast.type === 'info'"
+      [class.toast-warning]="toast.type === 'warning'"
+      [class.toast-danger]="toast.type === 'danger'"
+    >
+      <div class="toast-icon" aria-hidden="true">
+        @switch (toast.type) {
+          @case ('success') { ✓ }
+          @case ('warning') { ! }
+          @case ('danger') { ✕ }
+          @default { i }
+        }
+      </div>
+
+      <div class="toast-body-wrap">
+        <p class="toast-message mb-0">{{ toast.message }}</p>
+      </div>
+
+      <button
+        type="button"
+        class="toast-close"
+        (click)="removeToast(toast.id)"
+        aria-label="Chiudi notifica"
+      >
+        ×
+      </button>
+    </div>
+  }
+</div>

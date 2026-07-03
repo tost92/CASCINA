@@ -1,0 +1,29 @@
+<section class="login-page">
+  <div class="login-shell container-fluid">
+    <div class="login-card">
+      <header class="login-header">
+        <p class="eyebrow mb-2">Accesso riservato</p>
+        <h1 class="title mb-2">Login</h1>
+        <p class="subtitle mb-0">
+          Inserisci le tue credenziali per accedere alle funzioni operative.
+        </p>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input formControlName="email" type="email" class="form-control form-control-lg" id="email">
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <input formControlName="password" type="password" class="form-control form-control-lg" id="password">
+        </div>
+
+        <button type="submit" [disabled]="form.invalid" class="btn btn-primary btn-lg w-100 login-button">
+          Accedi
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

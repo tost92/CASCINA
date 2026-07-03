@@ -1,0 +1,117 @@
+.toast-container {
+  z-index: 12000;
+  width: min(92vw, 560px);
+}
+
+.toast-card {
+  --tone-bg: #e8f2ff;
+  --tone-border: #b6d4ff;
+  --tone-text: #12365f;
+  --tone-icon-bg: #d5e8ff;
+  --tone-icon: #1f5ea8;
+
+  display: grid;
+  grid-template-columns: 42px 1fr 34px;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--tone-border);
+  border-radius: 14px;
+  color: var(--tone-text);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone-bg), #ffffff 30%) 0%, var(--tone-bg) 100%);
+  box-shadow: 0 18px 30px -26px rgba(7, 24, 40, 0.6);
+  backdrop-filter: blur(4px);
+  animation: toastIn 220ms ease-out;
+}
+
+.toast-success {
+  --tone-bg: #e6f8ef;
+  --tone-border: #a8e3bf;
+  --tone-text: #154f31;
+  --tone-icon-bg: #d1f1df;
+  --tone-icon: #207546;
+}
+
+.toast-info {
+  --tone-bg: #e8f2ff;
+  --tone-border: #b6d4ff;
+  --tone-text: #12365f;
+  --tone-icon-bg: #d5e8ff;
+  --tone-icon: #1f5ea8;
+}
+
+.toast-warning {
+  --tone-bg: #fff4df;
+  --tone-border: #f4d4a2;
+  --tone-text: #6a4308;
+  --tone-icon-bg: #ffe8c2;
+  --tone-icon: #9a6000;
+}
+
+.toast-danger {
+  --tone-bg: #ffe6ea;
+  --tone-border: #f2b7c0;
+  --tone-text: #681824;
+  --tone-icon-bg: #ffd5dc;
+  --tone-icon: #9b273a;
+}
+
+.toast-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: var(--tone-icon-bg);
+  color: var(--tone-icon);
+}
+
+.toast-body-wrap {
+  min-width: 0;
+}
+
+.toast-message {
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 600;
+  word-wrap: break-word;
+}
+
+.toast-close {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #2c3c4f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.toast-close:hover {
+  transform: scale(1.08);
+  background-color: #ffffff;
+}
+
+.toast-close:focus-visible {
+  outline: 3px solid rgba(67, 118, 170, 0.35);
+  outline-offset: 2px;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

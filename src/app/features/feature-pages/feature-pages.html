@@ -1,0 +1,101 @@
+<form [formGroup]="form" class="feature-wrapper py-4">
+  <div class="container-fluid feature-container">
+    <header class="page-hero mb-4">
+      <div>
+        <p class="eyebrow mb-2">Selezione struttura</p>
+        <h2 class="page-title mb-2">Scegli una sede per continuare</h2>
+        <p class="page-subtitle mb-0">
+          Filtra il periodo, scegli la struttura e prosegui con il flusso operativo.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn btn-outline-primary btn-lg back-button" (click)="onBack()">
+          Indietro
+        </button>
+
+        <div class="hero-chip">
+          <span class="chip-label">Strutture</span>
+          <span class="chip-value">{{ items.length }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="selection-panel mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="startDate">Data inizio</label>
+          <input id="startDate" type="date" class="form-control form-control-lg" formControlName="startDate" [max]="today">
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="endDate">Data fine</label>
+          <input id="endDate" type="date" class="form-control form-control-lg" formControlName="endDate" [max]="today">
+        </div>
+
+        <div class="col-12 col-md-4 d-flex justify-content-end">
+          <button type="button" class="btn btn-outline-primary btn-lg w-100" (click)="resetForm()">
+            Cancella
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-danger small mb-3" *ngIf="isDateRangeInvalid()">
+      La data fine deve essere uguale o successiva alla data inizio.
+    </p>
+
+    <p class="text-danger small mb-3" *ngIf="isFutureDateSelected()">
+      Non puoi selezionare date successive a oggi.
+    </p>
+
+    <p class="status-message mb-3" *ngIf="loading">
+      Caricamento strutture in corso...
+    </p>
+
+    <p class="status-message mb-3" *ngIf="!loading && items.length === 0">
+      Nessuna struttura disponibile per questo utente.
+    </p>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-xl-4" *ngFor="let item of items">
+        <button
+          type="button"
+          class="feature-card w-100 p-3 text-start"
+          [class.selected]="selectedCodice === item.codice"
+          (click)="onSelectItem(item)">
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="code-badge">{{ item.codice }}</span>
+          </div>
+
+          <h6 class="feature-title mb-1 fw-semibold">
+            {{ item.descrizione }}
+          </h6>
+
+          <div class="d-flex justify-content-end">
+            <span class="arrow">›</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="confirm-bar mt-4">
+      <p class="mb-0">
+        Struttura selezionata:
+        <strong>{{ selectedCodice || 'nessuna' }}</strong>
+      </p>
+
+      <div class="periodo">
+        <span class="label">Periodo:</span>
+        <span class="value">{{ form.value.startDate || 'N/A' }}</span>
+        <span class="separator">→</span>
+        <span class="value">{{ form.value.endDate || 'N/A' }}</span>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-lg" [disabled]="!canConfirmSelection()" (click)="onConfirmSelection()">
+        Conferma
+      </button>
+    </div>
+  </div>
+</form>
